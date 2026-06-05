@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Nimbus.ViewModels"
+        xmlns:svc="using:Nimbus.Services"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1180" d:DesignHeight="760"
+        x:Class="Nimbus.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1180" Height="760"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Title="Nimbus">
+
+    <Grid ColumnDefinitions="248,*">
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="16,20">
+
+                <!-- Brand -->
+                <Button DockPanel.Dock="Top" Command="{Binding GoHomeCommand}"
+                        Background="Transparent" BorderThickness="0" Padding="8,4"
+                        HorizontalContentAlignment="Left" Cursor="Hand">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border Width="34" Height="34" CornerRadius="9"
+                                Background="{DynamicResource SystemAccentColor}">
+                            <TextBlock Text="☁" FontSize="18" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Nimbus" FontSize="17" FontWeight="Bold"/>
+                            <TextBlock Text="command center" Classes="muted" FontSize="11"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+
+                <TextBlock DockPanel.Dock="Top" Text="MENU" Classes="eyebrow"
+                           Margin="10,24,0,8"/>
+
+                <!-- Navigation -->
+                <ListBox Classes="nav" ItemsSource="{Binding Pages}"
+                         SelectedItem="{Binding SelectedPage, Mode=TwoWay}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="svc:IPage">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="{Binding Icon}" FontSize="16"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding Title}" FontSize="14"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+            </DockPanel>
+        </Border>
+
+        <!-- Page content; ViewLocator turns the current page VM into its view -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}"/>
+
+    </Grid>
+</Window>

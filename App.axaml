@@ -1,0 +1,39 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Nimbus.App"
+             xmlns:local="using:Nimbus"
+             RequestedThemeVariant="Default">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <!-- Theme-aware palette. Each key resolves differently in Light vs Dark,
+             so every page picks up the right surface colour automatically. -->
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F2F3F7"/>
+                    <SolidColorBrush x:Key="SidebarBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#E3E5EC"/>
+                    <SolidColorBrush x:Key="MutedBrush" Color="#6B7280"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#15161B"/>
+                    <SolidColorBrush x:Key="SidebarBrush" Color="#1C1D24"/>
+                    <SolidColorBrush x:Key="CardBrush" Color="#23242D"/>
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#32343F"/>
+                    <SolidColorBrush x:Key="MutedBrush" Color="#9AA0AD"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+        <StyleInclude Source="avares://Nimbus/Styles/Controls.axaml" />
+    </Application.Styles>
+</Application>

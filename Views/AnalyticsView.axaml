@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Nimbus.ViewModels"
+             xmlns:m="using:Nimbus.Models"
+             xmlns:conv="using:Nimbus.Converters"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Nimbus.Views.AnalyticsView"
+             x:DataType="vm:AnalyticsViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="32" Spacing="22">
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="ANALYTICS" Classes="eyebrow"/>
+                <TextBlock Text="{Binding Title}" Classes="h1"/>
+                <TextBlock Text="{Binding Description}" Classes="muted"/>
+            </StackPanel>
+
+            <!-- KPI cards -->
+            <ItemsControl ItemsSource="{Binding Kpis}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="m:KpiStat">
+                        <Border Classes="card" Margin="0,0,14,0" Padding="18">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="{Binding Title}" Classes="muted" FontSize="13"/>
+                                <TextBlock Text="{Binding Value}" FontSize="24" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Trend}" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{Binding IsPositive,
+                                               Converter={x:Static conv:TrendBrushConverter.Instance}}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+
+                <!-- Bar chart -->
+                <Border Grid.Column="0" Classes="card">
+                    <StackPanel Spacing="16">
+                        <TextBlock Text="Weekly traffic" Classes="h2"/>
+                        <ItemsControl ItemsSource="{Binding Bars}" Height="240">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:Bar">
+                                    <Grid RowDefinitions="*,Auto" Margin="6,0">
+                                        <Border Grid.Row="0" VerticalAlignment="Bottom"
+                                                Height="{Binding Height}"
+                                                CornerRadius="6,6,0,0"
+                                                ToolTip.Tip="{Binding Value}"
+                                                Background="{DynamicResource SystemAccentColor}"/>
+                                        <TextBlock Grid.Row="1" Text="{Binding Label}"
+                                                   Classes="muted" FontSize="12"
+                                                   HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Goals / progress -->
+                <Border Grid.Column="1" Classes="card">
+                    <StackPanel Spacing="18">
+                        <TextBlock Text="Quarterly goals" Classes="h2"/>
+                        <ItemsControl ItemsSource="{Binding Goals}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:Goal">
+                                    <StackPanel Spacing="6" Margin="0,0,0,14">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="13"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Percent}"
+                                                       FontSize="13" FontWeight="SemiBold"/>
+                                        </Grid>
+                                        <ProgressBar Minimum="0" Maximum="1"
+                                                     Value="{Binding Fraction}" Height="8"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

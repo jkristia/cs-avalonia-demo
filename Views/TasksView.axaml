@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Nimbus.ViewModels"
+             xmlns:m="using:Nimbus.Models"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Nimbus.Views.TasksView"
+             x:DataType="vm:TasksViewModel">
+
+    <DockPanel Margin="32">
+
+        <!-- Header -->
+        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,20">
+            <TextBlock Text="TASKS" Classes="eyebrow"/>
+            <TextBlock Text="{Binding Title}" Classes="h1"/>
+            <TextBlock Text="{Binding RemainingText}" Classes="muted"/>
+        </StackPanel>
+
+        <!-- Add row -->
+        <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,16" Padding="14">
+            <Grid ColumnDefinitions="*,150,Auto" ColumnSpacing="10">
+                <TextBox Grid.Column="0" PlaceholderText="Add a new task…"
+                         Text="{Binding NewTitle, Mode=TwoWay}"
+                         VerticalContentAlignment="Center"/>
+                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Priorities}"
+                          SelectedItem="{Binding NewPriority, Mode=TwoWay}"/>
+                <Button Grid.Column="2" Content="Add" Classes="accent"
+                        Command="{Binding AddCommand}"/>
+            </Grid>
+        </Border>
+
+        <!-- List -->
+        <Border Classes="card" Padding="8">
+            <ListBox ItemsSource="{Binding Items}" Background="Transparent"
+                     BorderThickness="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:TaskItem">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding IsDone, Mode=TwoWay}"
+                                      VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Title}"
+                                       VerticalAlignment="Center" FontSize="14">
+                                <TextBlock.Styles>
+                                    <Style Selector="TextBlock">
+                                        <Setter Property="TextDecorations" Value="{x:Null}"/>
+                                    </Style>
+                                </TextBlock.Styles>
+                            </TextBlock>
+                            <Border Grid.Column="2" CornerRadius="6" Padding="8,2"
+                                    VerticalAlignment="Center"
+                                    Background="{DynamicResource CardBorderBrush}">
+                                <TextBlock Text="{Binding Priority}" FontSize="11"
+                                           Classes="muted"/>
+                            </Border>
+                            <Button Grid.Column="3" Content="✕" FontSize="12"
+                                    Background="Transparent" BorderThickness="0"
+                                    Cursor="Hand"
+                                    Command="{Binding $parent[ListBox].((vm:TasksViewModel)DataContext).RemoveCommand}"
+                                    CommandParameter="{Binding}"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+    </DockPanel>
+</UserControl>

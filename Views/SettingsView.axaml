@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Nimbus.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Nimbus.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="32" Spacing="22" MaxWidth="640" HorizontalAlignment="Left">
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="SETTINGS" Classes="eyebrow"/>
+                <TextBlock Text="{Binding Title}" Classes="h1"/>
+                <TextBlock Text="{Binding Description}" Classes="muted"/>
+            </StackPanel>
+
+            <!-- Appearance -->
+            <Border Classes="card">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Appearance" Classes="h2"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Theme" FontSize="14"/>
+                            <TextBlock Text="Switch between light, dark or follow the system."
+                                       Classes="muted" FontSize="12"/>
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" Width="160"
+                                  ItemsSource="{Binding ThemeOptions}"
+                                  SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Preferences -->
+            <Border Classes="card">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Preferences" Classes="h2" Margin="0,0,0,8"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Compact mode" VerticalAlignment="Center"/>
+                        <ToggleSwitch Grid.Column="1" OnContent="" OffContent=""
+                                      IsChecked="{Binding CompactMode, Mode=TwoWay}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Enable animations" VerticalAlignment="Center"/>
+                        <ToggleSwitch Grid.Column="1" OnContent="" OffContent=""
+                                      IsChecked="{Binding ShowAnimations, Mode=TwoWay}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Share anonymous usage data" VerticalAlignment="Center"/>
+                        <ToggleSwitch Grid.Column="1" OnContent="" OffContent=""
+                                      IsChecked="{Binding Telemetry, Mode=TwoWay}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Nimbus · built with Avalonia UI" Classes="muted" FontSize="12"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

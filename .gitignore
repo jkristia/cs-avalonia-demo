@@ -1,0 +1,64 @@
+# ---- .NET build output ----
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+build/
+publish/
+*.publish/
+
+# ---- This project's macOS packaging artifacts (from build-macos-app.sh) ----
+Nimbus.app/
+*.app/
+
+# ---- NuGet ----
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# ---- .NET / MSBuild misc ----
+*.user
+*.suo
+*.userprefs
+*.cache
+*.dll.config
+*.binlog
+msbuild.log
+msbuild.err
+msbuild.wrn
+artifacts/
+
+# ---- IDEs / editors ----
+.vs/
+.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# ---- Rider ----
+*.sln.iml
+
+# ---- macOS ----
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ---- Test results / coverage ----
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+*.coverage
+*.trx

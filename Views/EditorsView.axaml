@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Nimbus.ViewModels"
+             xmlns:conv="using:Nimbus.Converters"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="Nimbus.Views.EditorsView"
+             x:DataType="vm:EditorsViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="32" Spacing="22">
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="EDITORS" Classes="eyebrow"/>
+                <TextBlock Text="{Binding Title}" Classes="h1"/>
+                <TextBlock Text="{Binding Description}" Classes="muted"/>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,320" ColumnSpacing="16">
+
+                <!-- Form -->
+                <Border Grid.Column="0" Classes="card">
+                    <StackPanel Spacing="16">
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Full name" Classes="muted" FontSize="12"/>
+                                <TextBox Text="{Binding FullName, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Email" Classes="muted" FontSize="12"/>
+                                <TextBox Text="{Binding Email, Mode=TwoWay}"
+                                         PlaceholderText="name@example.com"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Country" Classes="muted" FontSize="12"/>
+                                <ComboBox HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding Countries}"
+                                          SelectedItem="{Binding Country, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Role (autocomplete)" Classes="muted" FontSize="12"/>
+                                <AutoCompleteBox ItemsSource="{Binding RoleSuggestions}"
+                                                 Text="{Binding Role, Mode=TwoWay}"
+                                                 FilterMode="Contains"
+                                                 PlaceholderText="Start typing…"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Age" Classes="muted" FontSize="12"/>
+                                <NumericUpDown Value="{Binding Age, Mode=TwoWay}"
+                                               Minimum="18" Maximum="99" Increment="1"
+                                               FormatString="0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Experience (years)" Classes="muted" FontSize="12"/>
+                                <Slider Minimum="0" Maximum="20"
+                                        Value="{Binding Experience, Mode=TwoWay}"
+                                        TickFrequency="1" IsSnapToTickEnabled="True"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Birthday" Classes="muted" FontSize="12"/>
+                                <DatePicker SelectedDate="{Binding Birthday, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Focus start" Classes="muted" FontSize="12"/>
+                                <TimePicker SelectedTime="{Binding FocusStart, Mode=TwoWay}"
+                                            ClockIdentifier="24HourClock"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Plan" Classes="muted" FontSize="12"/>
+                            <StackPanel Orientation="Horizontal" Spacing="20">
+                                <RadioButton Content="Free" GroupName="plan"
+                                             IsChecked="{Binding Plan,
+                                                 Converter={x:Static conv:EqualityConverter.Instance},
+                                                 ConverterParameter=Free, Mode=TwoWay}"/>
+                                <RadioButton Content="Pro" GroupName="plan"
+                                             IsChecked="{Binding Plan,
+                                                 Converter={x:Static conv:EqualityConverter.Instance},
+                                                 ConverterParameter=Pro, Mode=TwoWay}"/>
+                                <RadioButton Content="Enterprise" GroupName="plan"
+                                             IsChecked="{Binding Plan,
+                                                 Converter={x:Static conv:EqualityConverter.Instance},
+                                                 ConverterParameter=Enterprise, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0" Text="Subscribe to newsletter"
+                                           VerticalAlignment="Center"/>
+                                <ToggleSwitch Grid.Column="1" OnContent="" OffContent=""
+                                              IsChecked="{Binding Newsletter, Mode=TwoWay}"/>
+                            </Grid>
+                            <CheckBox Content="I accept the terms and conditions"
+                                      IsChecked="{Binding AcceptTerms, Mode=TwoWay}"/>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- Live summary -->
+                <Border Grid.Column="1" Classes="card" VerticalAlignment="Top">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Live preview" Classes="h2"/>
+                        <Border CornerRadius="10" Padding="14"
+                                Background="{DynamicResource AppBackgroundBrush}">
+                            <TextBlock Text="{Binding Summary}" TextWrapping="Wrap"
+                                       LineHeight="22" FontSize="13"/>
+                        </Border>
+                        <TextBlock Text="Every field above is two-way bound; this panel updates as you type."
+                                   Classes="muted" FontSize="12" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
