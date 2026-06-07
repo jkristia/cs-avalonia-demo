@@ -1,0 +1,22 @@
+{
+    // Requires the C# extension (ms-dotnettools.csharp) for the coreclr debugger.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Nimbus (Debug)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/bin/Debug/net10.0/Nimbus.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Nimbus (Attach)",
+            "type": "coreclr",
+            "request": "attach"
+        }
+    ]
+}
