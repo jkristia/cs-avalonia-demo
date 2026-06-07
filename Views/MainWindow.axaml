@@ -47,6 +47,7 @@
                         <DataTemplate x:DataType="svc:IPage">
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <TextBlock Text="{Binding Icon}" FontSize="16"
+                                           Width="22" TextAlignment="Center"
                                            VerticalAlignment="Center"/>
                                 <TextBlock Text="{Binding Title}" FontSize="14"
                                            VerticalAlignment="Center"/>

@@ -1,10 +1,12 @@
-# Nimbus
+# Nimbus — an Avalonia demo app
 
 A small **Avalonia UI** showcase app: a personal "command center" with a sidebar,
 a dashboard of tiles that navigate to feature pages, and a tour of common Avalonia
 controls and editors. Light/dark/system theming included.
 
 Built to run entirely from the terminal / VS Code on macOS — no Visual Studio required.
+
+![Nimbus dashboard](docs/screenshot.png)
 
 ## Run it (macOS)
 
